@@ -2,6 +2,9 @@ import { loadMultipleJSON } from '../core/data-loader.js';
 import { createElement, query } from '../core/dom.js';
 import { resolveRouteUrl } from '../core/helpers.js';
 
+const aboutHeroImageUrl = new URL('../../assets/images/general/website.jfif', import.meta.url).href;
+const aboutIntroductionImageUrl = new URL('../../assets/images/general/other.jfif', import.meta.url).href;
+
 function sectionHeader(eyebrow, heading, description = '', alignment = '') {
   const header = createElement('header', { className: `section-header ${alignment}` });
   if (eyebrow) header.append(createElement('span', { className: 'eyebrow', text: eyebrow }));
@@ -24,7 +27,7 @@ export async function initializeAbout(appContext) {
 
   const data = await loadMultipleJSON([
     'about.json', 'profile.json', 'mission-vision.json', 'core-values.json',
-    'development-philosophy.json', 'skills.json', 'founder.json', 'journey.json', 'seo.json'
+    'development-philosophy.json', 'founder.json', 'journey.json', 'seo.json'
   ]);
   const about = data['about.json'];
   if (!about) {
@@ -37,7 +40,6 @@ export async function initializeAbout(appContext) {
   const missionVision = data['mission-vision.json'] || {};
   const coreValues = data['core-values.json'] || {};
   const philosophy = data['development-philosophy.json'] || {};
-  const skills = data['skills.json'] || {};
   const founderData = data['founder.json'] || {};
   const journey = data['journey.json'] || {};
 
@@ -63,11 +65,23 @@ export async function initializeAbout(appContext) {
     copy.append(createElement('p', { className: 'lead', text: about.hero.description }));
     copy.append(linkButton(about.hero.primaryButton.label, about.hero.primaryButton.href, 'button-gradient'));
 
-    const visual = createElement('div', { className: 'about-hero-visual', attributes: { 'aria-hidden': 'true' } });
-    visual.append(createElement('div', { className: 'about-hero-orb' }));
-    visual.append(createElement('div', { className: 'about-interface-panel panel-one' }));
-    visual.append(createElement('div', { className: 'about-interface-panel panel-two' }));
-    visual.append(createElement('div', { className: 'about-interface-mark', text: 'DD' }));
+    const visual = createElement('div', { className: 'about-hero-visual' });
+    visual.append(createElement('img', {
+      attributes: {
+        src: aboutHeroImageUrl,
+        alt: 'Corporate website design displayed on a desktop monitor',
+        loading: 'lazy',
+        decoding: 'async'
+      }
+    }));
+    const heroBadge = createElement('div', { className: 'about-hero-image-badge' });
+    heroBadge.append(createElement('span', { className: 'about-visual-dot', attributes: { 'aria-hidden': 'true' } }));
+    heroBadge.append(createElement('span', { text: 'A creative digital studio' }));
+    visual.append(heroBadge);
+    const heroNote = createElement('div', { className: 'about-hero-image-note' });
+    heroNote.append(createElement('span', { className: 'eyebrow', text: 'Strategy · Design · Development' }));
+    heroNote.append(createElement('p', { text: 'Digital experiences made with purpose.' }));
+    visual.append(heroNote);
 
     inner.append(breadcrumb, copy, visual);
     hero.append(inner);
@@ -81,10 +95,19 @@ export async function initializeAbout(appContext) {
     copy.append(sectionHeader(about.introduction.eyebrow, about.introduction.heading));
     (about.introduction.paragraphs || []).forEach((paragraph) => copy.append(createElement('p', { className: 'lead', text: paragraph })));
 
-    const visual = createElement('div', { className: 'agency-interface-visual', attributes: { 'aria-hidden': 'true' } });
-    visual.append(createElement('div', { className: 'interface-window' }));
-    visual.append(createElement('div', { className: 'interface-sidebar' }));
-    visual.append(createElement('div', { className: 'interface-content' }));
+    const visual = createElement('div', { className: 'agency-interface-visual' });
+    visual.append(createElement('img', {
+      attributes: {
+        src: aboutIntroductionImageUrl,
+        alt: 'Responsive real estate website shown on desktop and mobile screens',
+        loading: 'lazy',
+        decoding: 'async'
+      }
+    }));
+    const visualCaption = createElement('div', { className: 'about-intro-visual-caption' });
+    visualCaption.append(createElement('span', { className: 'eyebrow', text: 'Thoughtful on every screen' }));
+    visualCaption.append(createElement('h3', { text: 'Built around real people and ideas.' }));
+    visual.append(visualCaption);
     inner.append(copy, visual);
     prepareReveal(inner);
     section.append(inner);
@@ -168,33 +191,6 @@ export async function initializeAbout(appContext) {
         list.append(item);
       });
       inner.append(list);
-      section.append(inner);
-      main.append(section);
-    }
-  }
-
-  if (about.visibility?.technicalExpertise) {
-    const activeSkills = [...(skills.skills || [])].filter((skill) => skill.active !== false).sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
-    if (activeSkills.length) {
-      const section = createElement('section', { className: 'about-section section section-alternate' });
-      const inner = createElement('div', { className: 'container' });
-      inner.append(sectionHeader('Technical Expertise', 'Modern tools for considered digital experiences.', '', 'section-header-center'));
-      const groups = new Map();
-      activeSkills.forEach((skill) => {
-        if (!groups.has(skill.category)) groups.set(skill.category, []);
-        groups.get(skill.category).push(skill);
-      });
-      const grid = createElement('div', { className: 'about-skills-grid' });
-      groups.forEach((items, category) => {
-        const group = createElement('article', { className: 'about-skill-card glass-surface' });
-        group.append(createElement('h3', { text: category }));
-        const list = createElement('ul');
-        items.forEach((skill) => list.append(createElement('li', { text: skill.name })));
-        group.append(list);
-        prepareReveal(group);
-        grid.append(group);
-      });
-      inner.append(grid);
       section.append(inner);
       main.append(section);
     }

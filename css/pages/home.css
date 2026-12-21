@@ -75,23 +75,6 @@
 .process-number { position: relative; z-index: 2; width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: var(--space-6); border: 1px solid var(--color-primary); border-radius: 50%; background: var(--color-background); color: var(--color-text-primary); font-size: var(--font-size-xs); }
 .home-process-step h3 { margin-bottom: var(--space-3); font-size: var(--font-size-lg); }
 
-.home-skills-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; gap: var(--space-5); }
-.home-skills-visual { position: relative; min-height: 480px; overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card-large); background: var(--gradient-cinematic); isolation: isolate; }
-.home-skills-visual::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 18, 0.04) 18%, rgba(8, 8, 18, 0.84) 100%); }
-.home-skills-visual img { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow) var(--animation-ease); }
-.home-skills-visual:hover img { transform: scale(1.035); }
-.home-skills-visual-copy { position: absolute; z-index: 2; right: var(--space-6); bottom: var(--space-6); left: var(--space-6); }
-.home-skills-visual-copy .eyebrow { color: var(--color-secondary); }
-.home-skills-visual-copy h3 { max-width: 16ch; margin: var(--space-2) 0 var(--space-4); font-size: var(--font-size-h4); }
-.home-skills-visual-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.home-skills-visual-tags li { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: rgba(8, 8, 18, 0.68); color: var(--color-text-primary); font-size: var(--font-size-xs); }
-.home-skills-grid { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.home-skill-group { min-height: 220px; padding: var(--space-6); }
-.home-skill-group h3 { font-size: var(--font-size-lg); }
-.home-skill-list { display: grid; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
-.home-skill-list li { color: var(--color-text-secondary); }
-.home-skill-list li + li { padding-top: var(--space-2); border-top: 1px solid var(--color-border-subtle); }
-
 .home-creative { min-height: 620px; }
 .creative-showcase-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 150px; gap: var(--space-3); }
 .creative-showcase-item { position: relative; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--space-5); overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); background: var(--gradient-surface); isolation: isolate; }
@@ -125,7 +108,6 @@
   .home-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-process-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-8); }
   .home-process-timeline::before { display: none; }
-  .home-skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
@@ -147,8 +129,6 @@
   .home-project-grid { grid-template-columns: 1fr; }
   .home-project-featured { grid-row: auto; min-height: 420px; grid-template-rows: 260px auto; }
   .home-why-visual { min-height: 360px; }
-  .home-skills-layout { grid-template-columns: 1fr; }
-  .home-skills-visual { min-height: 360px; }
   .home-process-timeline { grid-template-columns: 1fr; }
   .home-process-step { display: grid; grid-template-columns: 44px 1fr; column-gap: var(--space-3); }
   .process-number { grid-row: span 2; margin-bottom: 0; }
@@ -158,7 +138,7 @@
 }
 
 @media (max-width: 639px) {
-  .home-services-grid, .home-skills-grid, .home-why-grid { grid-template-columns: 1fr; }
+  .home-services-grid, .home-why-grid { grid-template-columns: 1fr; }
   .home-hero-actions .button { width: 100%; }
   .home-service-card { min-height: 320px; }
   .home-project-card { min-height: 380px; }

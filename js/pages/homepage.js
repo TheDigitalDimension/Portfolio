@@ -43,7 +43,7 @@ export async function initializeHomepage(appContext) {
   const main = query('#main-content[data-page="home"]');
   if (!main) return;
 
-  const data = await loadMultipleJSON(['homepage.json', 'profile.json', 'services.json', 'projects.json', 'process.json', 'skills.json', 'testimonials.json', 'creative-websites.json']);
+  const data = await loadMultipleJSON(['homepage.json', 'profile.json', 'services.json', 'projects.json', 'process.json', 'testimonials.json', 'creative-websites.json']);
   const home = data['homepage.json'];
   if (!home) {
     main.textContent = 'Homepage content could not be loaded.';
@@ -54,7 +54,6 @@ export async function initializeHomepage(appContext) {
   const services = data['services.json'] || {};
   const projects = data['projects.json'] || {};
   const process = data['process.json'] || {};
-  const skills = data['skills.json'] || {};
   const testimonials = data['testimonials.json'] || {};
   const creative = data['creative-websites.json'] || {};
 
@@ -249,53 +248,6 @@ export async function initializeHomepage(appContext) {
         timeline.append(item);
       });
       inner.append(timeline);
-      section.append(inner);
-      main.append(section);
-    }
-  }
-
-  if (home.visibility?.skills) {
-    const activeSkills = (skills.skills || []).filter((skill) => skill.active !== false).sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
-    if (activeSkills.length) {
-      const section = createElement('section', { className: 'home-section section section-alternate' });
-      const inner = createElement('div', { className: 'container' });
-      inner.append(createHeader('Technology & Expertise', 'A practical, modern technical toolkit.', 'Tools selected for maintainability, performance and the needs of each project.', true));
-      const groups = new Map();
-      activeSkills.forEach((skill) => {
-        if (!groups.has(skill.category)) groups.set(skill.category, []);
-        groups.get(skill.category).push(skill);
-      });
-      const grid = createElement('div', { className: 'home-skills-grid' });
-      groups.forEach((items, category) => {
-        const group = createElement('article', { className: 'home-skill-group glass-surface' });
-        group.append(createElement('h3', { text: category }));
-        const list = createElement('ul', { className: 'home-skill-list' });
-        items.forEach((skill) => list.append(createElement('li', { text: skill.name })));
-        group.append(list);
-        revealElement(group);
-        grid.append(group);
-      });
-      const layout = createElement('div', { className: 'home-skills-layout' });
-      const visual = createElement('div', { className: 'home-skills-visual' });
-      visual.append(createElement('img', {
-        attributes: {
-          src: homeImages.website,
-          alt: 'Corporate website design displayed on a desktop monitor',
-          loading: 'lazy',
-          decoding: 'async'
-        }
-      }));
-      const visualCopy = createElement('div', { className: 'home-skills-visual-copy' });
-      visualCopy.append(createElement('span', { className: 'eyebrow', text: 'Design to deployment' }));
-      visualCopy.append(createElement('h3', { text: 'A practical toolkit for digital products.' }));
-      const visualTags = createElement('ul', { className: 'home-skills-visual-tags', attributes: { 'aria-label': 'Featured technologies' } });
-      ['HTML5', 'CSS3', 'JavaScript', 'Three.js'].forEach((technology) => {
-        visualTags.append(createElement('li', { text: technology }));
-      });
-      visualCopy.append(visualTags);
-      visual.append(visualCopy);
-      layout.append(visual, grid);
-      inner.append(layout);
       section.append(inner);
       main.append(section);
     }
