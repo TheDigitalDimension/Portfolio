@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace this placeholder with the verified production sitemap URL.
+# Sitemap: https://your-production-domain.example/sitemap.xml

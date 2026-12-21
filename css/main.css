@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import './variables.css';
+@import './reset.css';
+@import './typography.css';
+@import './components.css';
+@import './animations.css';
+@import './responsive.css';
+@import './components/header.css';
+@import './components/footer.css';
+@import './components/floating-elements.css';
+@import './components/loader.css';
+@import './components/scroll-progress.css';
+@import './components/global-sections.css';
+@import './pages/home.css';
+@import './pages/about.css';
+@import './pages/services.css';
+@import './pages/projects.css';
+@import './pages/creative-websites.css';
+@import './pages/pricing.css';
+@import './pages/contact.css';
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+.bg-cinematic { background: var(--gradient-cinematic); }
+.bg-dark { background: var(--color-background); }
+.bg-alternate { background: var(--color-background-secondary); }
+.bg-primary-ambient { background: radial-gradient(circle at 20% 20%, rgba(121, 86, 255, 0.22), transparent 42%), var(--color-background); }
+.bg-secondary-ambient { background: radial-gradient(circle at 80% 20%, rgba(0, 191, 255, 0.18), transparent 40%), var(--color-background); }
+.bg-grid { background-image: linear-gradient(var(--color-border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px); background-size: 40px 40px; }
+.bg-grid-fade { background-image: radial-gradient(circle at center, transparent 10%, var(--color-background) 78%), linear-gradient(var(--color-border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px); background-size: 100% 100%, 40px 40px, 40px 40px; }
+.bg-surface-gradient { background: var(--gradient-surface); }
+
+.ambient-orb,
+.geometric-outline,
+.floating-shape {
+  pointer-events: none;
+  position: absolute;
+}
+
+.ambient-orb { width: 240px; height: 240px; border-radius: 50%; background: rgba(121, 86, 255, 0.12); filter: blur(40px); }
+.geometric-outline { width: 160px; height: 160px; border: 1px solid var(--color-border-subtle); transform: rotate(45deg); }
+.floating-shape { width: 80px; height: 80px; border: 1px solid var(--color-border); border-radius: var(--radius-md); transform: rotate(12deg); }
+
+.three-loading::before {
+  content: 'Loading 3D experience';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+  background: var(--gradient-cinematic);
+}
+
+.three-fallback {
+  background: var(--gradient-cinematic);
+}
+
+.three-preview {
+  position: relative;
+}
+
+.motion-cursor { position: fixed; left: 0; top: 0; z-index: var(--z-toast); width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 1px solid rgba(0, 191, 255, 0.72); border-radius: 50%; pointer-events: none; opacity: 0; transition: width 180ms var(--animation-ease), height 180ms var(--animation-ease), margin 180ms var(--animation-ease), opacity 180ms, background 180ms; }
+.motion-cursor-ring { width: 5px; height: 5px; margin: 10.5px; border-radius: 50%; background: var(--color-primary); box-shadow: var(--glow-primary); }
+.motion-cursor.is-visible { opacity: 1; }
+.motion-cursor.is-active { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(121, 86, 255, 0.08); }
+.motion-cursor.is-active .motion-cursor-ring { margin: 18.5px; }
+
+.home-hero-scene,
+.project-detail-hero-visual,
+.creative-hero-visual,
+.projects-hero-visual { --motion-parallax-x: 0px; --motion-parallax-y: 0px; }
+.home-hero-scene canvas,
+.project-detail-hero-visual img,
+.creative-hero-visual,
+.projects-hero-visual { transform: translate3d(var(--motion-parallax-x, 0), var(--motion-parallax-y, 0), 0); transition: transform 220ms var(--animation-ease); }
+
+.motion-gradients .bg-cinematic,
+.motion-gradients .bg-primary-ambient { background-size: 180% 180%; animation: gradient-move 12s var(--animation-ease-in-out) infinite; }
+
+.button,
+button,
+.card,
+.glass-surface,
+.project-card-item,
+.pricing-card-item,
+.creative-theme-card { transform-style: preserve-3d; }
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .motion-cursor { display: none; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}

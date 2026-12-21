@@ -1,0 +1,50 @@
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-down { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-left { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fade-right { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulse-glow { 0%, 100% { box-shadow: var(--glow-primary); } 50% { box-shadow: var(--glow-primary-button); } }
+@keyframes gradient-move { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes border-highlight { 0%, 100% { border-color: var(--color-border-subtle); } 50% { border-color: var(--color-primary); } }
+@keyframes text-reveal { from { opacity: 0; transform: translateY(18px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); } }
+
+.animate-fade-in { animation: fade-in var(--transition-slow) var(--animation-ease) both; }
+.animate-fade-up { animation: fade-up var(--transition-slow) var(--animation-ease) both; }
+.animate-fade-down { animation: fade-down var(--transition-slow) var(--animation-ease) both; }
+.animate-fade-left { animation: fade-left var(--transition-slow) var(--animation-ease) both; }
+.animate-fade-right { animation: fade-right var(--transition-slow) var(--animation-ease) both; }
+.animate-scale-in { animation: scale-in var(--transition-slow) var(--animation-ease) both; }
+.animate-float { animation: float 5s var(--animation-ease-in-out) infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s var(--animation-ease-in-out) infinite; }
+.animate-gradient { background-size: 200% 200%; animation: gradient-move 6s ease infinite; }
+.animate-border-highlight { animation: border-highlight 3s var(--animation-ease-in-out) infinite; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-text-reveal { animation: text-reveal 720ms var(--animation-ease) both; }
+
+  [data-reveal] {
+    transition-property: opacity, transform;
+    transition-duration: var(--transition-slow);
+    transition-timing-function: var(--animation-ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-gradient,
+  .animate-border-highlight,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

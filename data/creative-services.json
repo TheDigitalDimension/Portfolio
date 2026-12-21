@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "eyebrow": "Personalized Digital Experiences",
+    "heading": "Turn Your Special Moments Into Unforgettable Digital Experiences.",
+    "description": "The Digital Dimension creates personalized websites for weddings, birthdays, anniversaries and special celebrations, bringing stories, invitations, memories and messages together in an interactive website.",
+    "primaryButton": { "label": "Explore Creative Websites", "href": "#creative-showcases" },
+    "secondaryButton": { "label": "Create Your Website", "href": "/contact/?service=creative-websites" }
+  },
+  "introduction": {
+    "eyebrow": "Creative Services",
+    "heading": "A meaningful moment deserves more than a static message.",
+    "description": "Share your story, invitation, memories and special message through a thoughtfully personalized digital experience designed for the occasion.",
+    "highlights": ["Personalized storytelling", "Interactive moments", "Mobile-first sharing"]
+  },
+  "cta": {
+    "eyebrow": "Your Story, Your Style",
+    "heading": "Let's Create Something Unforgettable.",
+    "description": "Share your idea, occasion and preferences, and The Digital Dimension will help turn them into a personalized digital experience.",
+    "primaryButton": { "label": "Create My Website", "href": "/contact/?service=creative-websites" },
+    "secondaryButton": { "label": "Discuss My Idea", "href": "/contact/?service=creative-websites" }
+  }
+}

@@ -1,0 +1,32 @@
+.floating-control {
+  position: fixed;
+  right: var(--space-4);
+  z-index: var(--z-overlay);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-floating);
+  text-decoration: none;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.whatsapp-button { bottom: var(--space-5); background: rgba(37, 211, 102, 0.92); }
+.floating-tooltip { position: absolute; right: calc(100% + var(--space-2)); width: max-content; max-width: 180px; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-glass-dark); color: var(--color-text-primary); font-size: var(--font-size-xs); opacity: 0; visibility: hidden; transform: translateX(6px); transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast); }
+.whatsapp-button:hover .floating-tooltip,
+.whatsapp-button:focus-visible .floating-tooltip { opacity: 1; visibility: visible; transform: translateX(0); }
+
+.back-to-top { bottom: calc(var(--space-5) + 68px); background: var(--color-glass-dark); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base), border-color var(--transition-base); }
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--color-primary); box-shadow: var(--glow-primary); }
+
+@media (max-width: 639px) {
+  .floating-control { right: var(--space-3); width: 48px; height: 48px; }
+  .whatsapp-button { bottom: var(--space-3); }
+  .back-to-top { bottom: calc(var(--space-3) + 60px); }
+  .floating-tooltip { display: none; }
+}

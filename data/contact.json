@@ -1,0 +1,35 @@
+{
+  "email": "thedigitaldimensioninfo@gmail.com",
+  "phone": "03092353005",
+  "location": null,
+  "businessAvailability": {
+    "visible": false,
+    "available": false,
+    "text": "",
+    "color": null
+  },
+  "whatsapp": {
+    "visible": false,
+    "number": "03092353005",
+    "defaultMessage": "Hello, I would like to discuss a project.",
+    "tooltipText": "Let's Chat"
+  },
+  "submissionMethod": "whatsapp",
+  "externalForm": {
+    "enabled": false,
+    "endpoint": null
+  },
+  "businessInquiry": {
+    "services": ["Business Website", "Corporate Website", "E-commerce Website", "Real Estate Website", "School Website", "Printing Business Website", "Custom Web Application", "Website Redesign", "Other"],
+    "websiteTypes": ["New Website", "Existing Website Redesign", "Website Upgrade", "Custom Development"],
+    "pageRanges": ["1–5 pages", "6–10 pages", "11–15 pages", "More than 15 pages", "Not sure"],
+    "budgetRanges": ["Under PKR 25,000", "PKR 25,000–50,000", "PKR 50,000–100,000", "PKR 100,000–200,000", "Above PKR 200,000", "Not sure / Need guidance"],
+    "deliveryTimelines": ["As soon as possible", "Within 1–2 weeks", "Within 3–4 weeks", "Within 1–2 months", "Flexible", "Discuss timeline"]
+  },
+  "creativeInquiry": {
+    "websiteTypes": ["Wedding Invitation Website", "Birthday Surprise Website", "Anniversary Website", "Personalized Celebration Website", "Custom Creative Website"],
+    "budgetRanges": ["Under PKR 25,000", "PKR 25,000–50,000", "PKR 50,000–100,000", "Above PKR 100,000", "Not sure / Need guidance"],
+    "deliveryTimelines": ["Urgent", "Within 3–5 days", "Within 1 week", "Within 2 weeks", "Flexible", "Discuss timeline"]
+  },
+  "methods": []
+}

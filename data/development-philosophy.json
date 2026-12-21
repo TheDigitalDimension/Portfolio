@@ -1,0 +1,11 @@
+{
+  "eyebrow": "Development Philosophy",
+  "heading": "Technology With Purpose. Design With Meaning.",
+  "principles": [
+    { "id": "understand", "title": "Understand Before Building", "description": "Every project begins with understanding the client's objectives, business requirements, and target audience.", "order": 1 },
+    { "id": "people", "title": "Design Around People", "description": "Create intuitive and visually engaging interfaces that prioritize user needs and usability.", "order": 2 },
+    { "id": "modern", "title": "Build With Modern Technology", "description": "Use appropriate technologies and development practices to create reliable and maintainable digital solutions.", "order": 3 },
+    { "id": "performance", "title": "Performance Matters", "description": "Focus on fast loading, optimized assets, responsive layouts, and efficient functionality.", "order": 4 },
+    { "id": "beyond-launch", "title": "Think Beyond Launch", "description": "Build solutions with scalability, maintainability, and future improvements in mind.", "order": 5 }
+  ]
+}

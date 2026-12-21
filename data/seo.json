@@ -1,0 +1,55 @@
+{
+  "defaultTitle": "The Digital Dimension",
+  "defaultDescription": "Ideas Into Digital Experiences.",
+  "keywords": ["digital agency", "web development", "web design"],
+  "openGraph": {
+    "type": "website",
+    "siteName": "The Digital Dimension",
+    "title": "The Digital Dimension",
+    "description": "Ideas Into Digital Experiences.",
+    "image": "/assets/images/general/social-share.webp"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "The Digital Dimension",
+    "description": "Ideas Into Digital Experiences.",
+    "image": "/assets/images/general/social-share.webp"
+  },
+  "pages": {
+    "home": {
+      "title": "The Digital Dimension | Digital Agency & Web Development Studio",
+      "description": "The Digital Dimension creates modern websites and digital experiences for businesses and creative ideas.",
+      "keywords": ["digital agency", "web development", "web design", "custom websites", "digital experiences"]
+    },
+    "about": {
+      "title": "About Us | The Digital Dimension",
+      "description": "Discover The Digital Dimension, our vision, development philosophy, technical expertise, and creative approach to building meaningful digital experiences.",
+      "keywords": ["about digital agency", "agency mission", "development philosophy", "The Digital Dimension"]
+    },
+    "services": {
+      "title": "Services | The Digital Dimension",
+      "description": "Explore The Digital Dimension's services, including business website development, creative website experiences, custom software, mobile applications, and website maintenance.",
+      "keywords": ["digital agency services", "business website development", "custom software", "mobile applications", "website maintenance"]
+    },
+    "projects": {
+      "title": "Projects & Portfolio | The Digital Dimension",
+      "description": "Explore The Digital Dimension's portfolio of business websites, real estate platforms, creative digital experiences, educational websites, and custom software concepts.",
+      "keywords": ["digital agency portfolio", "web development projects", "creative websites", "real estate website", "software concepts"]
+    },
+    "creative-websites": {
+      "title": "Creative Websites | Wedding, Birthday & Anniversary Websites - The Digital Dimension",
+      "description": "Explore personalized wedding invitation, birthday surprise and anniversary websites. Discover creative themes, interactive experiences and custom website packages.",
+      "keywords": ["creative wedding websites", "birthday surprise website", "anniversary website", "personalized digital invitations"]
+    },
+    "pricing": {
+      "title": "Website Development Pricing & Packages | The Digital Dimension",
+      "description": "Explore business website and creative website development packages from The Digital Dimension. Compare features, pricing and delivery expectations, or request a custom quotation.",
+      "keywords": ["website development pricing", "business website packages", "wedding website pricing", "birthday website packages"]
+    },
+    "contact": {
+      "title": "Contact & Project Inquiries | The Digital Dimension",
+      "description": "Discuss a business website, creative website or custom digital project with The Digital Dimension and request a suitable quotation.",
+      "keywords": ["contact digital agency", "website project inquiry", "custom website quotation", "creative website inquiry"]
+    }
+  }
+}

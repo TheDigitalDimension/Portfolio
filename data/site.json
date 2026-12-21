@@ -1,0 +1,23 @@
+{
+  "brandName": "The Digital Dimension",
+  "tagline": "Ideas Into Digital Experiences.",
+  "agencyCategory": "Digital Agency & Web Development Studio",
+  "websiteUrl": "",
+  "productionDomain": "",
+  "robotsMode": "index",
+  "logoPaths": {
+    "primary": null,
+    "squareMonogram": null,
+    "darkBackground": null,
+    "lightBackground": null,
+    "monochrome": null,
+    "favicon": null
+  },
+  "defaultLanguage": "en",
+  "defaultCurrency": "USD",
+  "globalSettings": {
+    "loadingText": "Loading...",
+    "fallbackTitle": "The Digital Dimension",
+    "staticHostingCompatible": true
+  }
+}

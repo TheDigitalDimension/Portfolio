@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "scrollAnimations": true,
+  "transitionDuration": 240,
+  "reducedMotion": "respect",
+  "threeAnimations": true,
+  "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "durations": {
+    "fast": 150,
+    "standard": 240,
+    "smooth": 320,
+    "slow": 400
+  },
+  "motionSystem": {
+    "enabled": true,
+    "smoothScrolling": true,
+    "scrollReveal": true,
+    "textReveal": true,
+    "customCursor": false,
+    "magneticButtons": true,
+    "imageParallax": true,
+    "cardTilt": true,
+    "animatedGradients": true,
+    "pageTransitions": false,
+    "reducedMotionSupport": true,
+    "defaultDuration": 600,
+    "revealThreshold": 0.15
+  },
+  "loadingBehavior": {
+    "minimumDuration": 0,
+    "timeout": 10000
+  }
+}

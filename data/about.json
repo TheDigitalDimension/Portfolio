@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "breadcrumb": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/about/" }
+    ],
+    "eyebrow": "About The Digital Dimension",
+    "heading": "More Than Digital. We Create Possibilities.",
+    "description": "We are a creative digital agency focused on transforming ideas into meaningful digital experiences. By combining innovative thinking, modern technology, and user-focused design, we help businesses build their presence and move forward in the digital world.",
+    "primaryButton": { "label": "Start a Project", "href": "/contact/" }
+  },
+  "introduction": {
+    "eyebrow": "Agency Introduction",
+    "heading": "Turning Ideas Into Digital Reality.",
+    "paragraphs": [
+      "The Digital Dimension is a digital agency and web development studio focused on clear, purposeful digital solutions.",
+      "Our approach brings creativity, modern technology, and strategic thinking together so digital experiences can be visually engaging, useful, and maintainable.",
+      "We are committed to thoughtful design, responsible development, strong performance, and practical support for businesses as their needs evolve."
+    ]
+  },
+  "story": {
+    "eyebrow": "Our Story",
+    "heading": "Every Great Digital Experience Starts With an Idea.",
+    "paragraphs": [
+      "The Digital Dimension was shaped by the belief that creativity and technology work best when they are developed together.",
+      "The agency exists to turn ideas into digital solutions that feel clear to users and useful to the businesses behind them.",
+      "That approach encourages continuous learning, careful implementation, and improvement throughout the life of a digital product."
+    ],
+    "highlight": "Ideas become meaningful experiences when strategy, design, and development move in the same direction."
+  },
+  "cta": {
+    "eyebrow": "Work With Us",
+    "heading": "Let's Create Something Meaningful Together.",
+    "description": "Have an idea, a business challenge, or a digital project in mind? Let's discuss how The Digital Dimension can help turn your vision into reality.",
+    "primaryButton": { "label": "Start Your Project", "href": "/contact/" },
+    "secondaryButton": { "label": "Explore Our Services", "href": "/services/" }
+  },
+  "visibility": {
+    "hero": true,
+    "introduction": true,
+    "missionVision": true,
+    "story": true,
+    "coreValues": true,
+    "philosophy": true,
+    "technicalExpertise": true,
+    "founder": true,
+    "journey": true,
+    "cta": true
+  }
+}

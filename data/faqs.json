@@ -1,0 +1,12 @@
+{
+  "faqs": [
+    { "id": "website-types", "question": "What types of websites do you develop?", "answer": "We develop business websites, creative experiences, landing pages, portfolio websites, e-commerce solutions, and other purpose-built web experiences.", "category": "Services", "displayOrder": 1 },
+    { "id": "custom-websites", "question": "Do you create custom websites or use templates?", "answer": "Projects are planned around the requirements, brand, content, and intended user experience. Any reusable technical approach is selected only when it fits the project.", "category": "Services", "displayOrder": 2 },
+    { "id": "custom-software", "question": "Can you develop custom business management software?", "answer": "Yes. Custom web applications can include dashboards, database integration, authentication, reporting, and workflows based on verified project requirements.", "category": "Software", "displayOrder": 3 },
+    { "id": "mobile-apps", "question": "Do you develop mobile applications?", "answer": "Mobile application development can be considered based on the required platforms, features, technical scope, and available project information.", "category": "Mobile", "displayOrder": 4 },
+    { "id": "timeline", "question": "How long does a typical website project take?", "answer": "Timelines depend on scope, content readiness, approvals, integrations, and complexity. A clear schedule is established after requirements are understood.", "category": "Process", "displayOrder": 5 },
+    { "id": "maintenance", "question": "Do you provide website maintenance after launch?", "answer": "Website support and maintenance can include content updates, troubleshooting, performance improvements, backups, security-related improvements, and feature enhancements.", "category": "Support", "displayOrder": 6 },
+    { "id": "pricing", "question": "How is project pricing determined?", "answer": "Pricing is determined by the actual scope, features, integrations, content, design complexity, and expected project workload. Pricing is only shown when a verified amount or pricing model is available.", "category": "Pricing", "displayOrder": 7 },
+    { "id": "start-project", "question": "How can I start a project?", "answer": "Use the Contact page to share your idea, available requirements, preferred timeline, and the type of service you are interested in.", "category": "Contact", "displayOrder": 8 }
+  ]
+}

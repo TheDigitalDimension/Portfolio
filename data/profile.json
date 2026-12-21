@@ -1,0 +1,29 @@
+{
+  "agencyIntroduction": "The Digital Dimension is a digital agency and web development studio.",
+  "agencyDescription": "We design and develop focused digital experiences for brands and businesses.",
+  "mission": "Turn ideas into clear, useful and memorable digital experiences.",
+  "vision": "Create digital products that feel purposeful, polished and human.",
+  "coreValues": [],
+  "founder": {
+    "name": null,
+    "role": null,
+    "bio": null,
+    "image": null
+  },
+  "contactIntroduction": "Tell us about your project and desired outcome.",
+  "cta": {
+    "eyebrow": null,
+    "heading": "Have an Idea? Let's Build Something Great.",
+    "description": "Whether you need a professional business website or a creative digital experience, let's turn your idea into something meaningful.",
+    "primaryButton": {
+      "label": "Start Your Project",
+      "href": "/contact/"
+    },
+    "secondaryButton": {
+      "label": "Explore Our Work",
+      "href": "/projects/"
+    },
+    "backgroundVariant": "bg-primary-ambient",
+    "alignment": "center"
+  }
+}

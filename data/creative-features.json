@@ -1,0 +1,12 @@
+{
+  "features": [
+    { "id": "names-text", "title": "Names & Personal Text", "description": "Personalized names, greetings and meaningful messages.", "icon": null, "category": "content", "order": 1, "active": true },
+    { "id": "photos", "title": "Photos & Galleries", "description": "Organized images and personal memories.", "icon": null, "category": "content", "order": 2, "active": true },
+    { "id": "colors", "title": "Custom Colors & Typography", "description": "A visual style tailored to the occasion.", "icon": null, "category": "design", "order": 3, "active": true },
+    { "id": "animations", "title": "Animated Elements", "description": "Purposeful motion that makes the experience memorable.", "icon": null, "category": "experience", "order": 4, "active": true },
+    { "id": "countdown", "title": "Countdown Timers", "description": "Clear countdowns for important dates and events.", "icon": null, "category": "experience", "order": 5, "active": true },
+    { "id": "rsvp", "title": "RSVP & Information", "description": "Event details and guest response options where appropriate.", "icon": null, "category": "function", "order": 6, "active": true },
+    { "id": "sharing", "title": "Social & WhatsApp Sharing", "description": "Easy sharing for invitations and celebrations.", "icon": null, "category": "function", "order": 7, "active": true },
+    { "id": "responsive", "title": "Mobile-Responsive Design", "description": "Comfortable viewing across phones, tablets and desktops.", "icon": null, "category": "design", "order": 8, "active": true }
+  ]
+}

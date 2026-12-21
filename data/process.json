@@ -1,0 +1,9 @@
+{
+  "steps": [
+    { "id": "discovery", "title": "Discovery & Strategy", "description": "Understanding business goals, requirements, target audiences and project objectives.", "order": 1, "icon": null },
+    { "id": "planning-design", "title": "Planning & Design", "description": "Developing project structure, wireframes, UI concepts and visual direction.", "order": 2, "icon": null },
+    { "id": "development", "title": "Development", "description": "Building responsive, functional and scalable digital solutions.", "order": 3, "icon": null },
+    { "id": "testing", "title": "Testing & Optimization", "description": "Testing functionality, responsiveness, performance and user experience.", "order": 4, "icon": null },
+    { "id": "launch-support", "title": "Launch & Support", "description": "Deploying the final project and providing ongoing improvements when required.", "order": 5, "icon": null }
+  ]
+}

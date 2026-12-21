@@ -1,0 +1,88 @@
+.three-preview {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 48vw, 520px);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card-large);
+}
+
+.three-preview canvas { width: 100%; height: 100%; }
+.three-fallback { background: var(--gradient-cinematic); }
+
+.preview-page {
+  min-height: 100vh;
+}
+
+.preview-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.preview-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.preview-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.preview-logo {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.preview-logo span,
+.preview-logo small {
+  display: block;
+}
+
+.preview-logo small { color: var(--color-text-muted); }
+
+.swatch {
+  min-height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.swatch span { padding: var(--space-1) var(--space-2); background: var(--color-overlay); border-radius: var(--radius-sm); }
+.swatch-background { background: #080812; }
+.swatch-secondary { background: #101020; }
+.swatch-surface { background: #17152C; }
+.swatch-primary { background: #7956FF; }
+.swatch-accent { background: #00BFFF; }
+.swatch-text { color: #080812; background: #FFFFFF; }
+.swatch-text span,
+.swatch-muted span { background: #080812; color: #FFFFFF; }
+.swatch-muted { background: #A6A6BD; }
+
+.gradient-sample { height: 180px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); }
+.gradient-brand { background: var(--gradient-brand); }
+.gradient-blue { background: var(--gradient-blue); }
+.gradient-cinematic { background: var(--gradient-cinematic); }
+
+.motion-sample {
+  min-width: 150px;
+  min-height: 100px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--gradient-surface);
+}
+
+@media (max-width: 767px) {
+  .preview-grid-3,
+  .preview-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 479px) {
+  .preview-grid-3,
+  .preview-grid-4 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,11 @@
+{
+  "skills": [
+    { "id": "html", "name": "HTML5", "category": "Frontend Development", "icon": null, "displayOrder": 1, "active": true },
+    { "id": "css", "name": "CSS3", "category": "Frontend Development", "icon": null, "displayOrder": 2, "active": true },
+    { "id": "javascript", "name": "JavaScript", "category": "Frontend Development", "icon": null, "displayOrder": 3, "active": true },
+    { "id": "threejs", "name": "Three.js", "category": "Interactive Development", "icon": null, "displayOrder": 4, "active": true },
+    { "id": "vite", "name": "Vite", "category": "Frontend Development", "icon": null, "displayOrder": 5, "active": true },
+    { "id": "wordpress", "name": "WordPress", "category": "CMS & E-Commerce", "icon": null, "displayOrder": 6, "active": true },
+    { "id": "ui-design", "name": "UI Design", "category": "Design & Prototyping", "icon": null, "displayOrder": 7, "active": true }
+  ]
+}

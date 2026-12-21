@@ -1,0 +1,8 @@
+{
+  "currency": "PKR",
+  "packages": [
+    { "id": "starter", "name": "Starter", "slug": "starter", "description": "A simple personalized digital invitation or greeting.", "price": null, "currency": "PKR", "priceLabel": "Starting from — Contact for pricing", "recommended": false, "suitableFor": "Simple Celebration", "features": ["Single-page website", "Personalized names and messages", "Basic theme customization", "Mobile-responsive layout", "Basic animations", "Shareable website link"], "active": true, "order": 1 },
+    { "id": "professional", "name": "Professional", "slug": "professional", "description": "A more detailed and interactive personal website.", "price": null, "currency": "PKR", "priceLabel": "Custom Quote", "recommended": true, "suitableFor": "Interactive Experience", "features": ["Custom-designed website", "Multiple content sections", "Photo gallery", "Countdown timer", "Advanced animations", "Custom colors and typography", "Interactive elements", "Mobile-responsive design"], "active": true, "order": 2 },
+    { "id": "premium", "name": "Premium", "slug": "premium", "description": "A highly personalized complete digital experience.", "price": null, "currency": "PKR", "priceLabel": "Custom Quote", "recommended": false, "suitableFor": "Complete Digital Experience", "features": ["Premium custom design", "Advanced interactive features", "Multiple sections and galleries", "Custom animations and transitions", "Personalized content and layout", "Advanced customization", "Priority development support"], "active": true, "order": 3 }
+  ]
+}

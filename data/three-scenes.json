@@ -1,0 +1,52 @@
+{
+  "scenes": [
+    {
+      "id": "developer-workspace",
+      "enabled": false,
+      "model": null,
+      "fallback": null,
+      "container": "#developer-scene",
+      "camera": {
+        "fov": 40,
+        "position": [0, 2, 7],
+        "target": [0, 1, 0],
+        "enableMouseMovement": true
+      },
+      "lighting": {
+        "ambientIntensity": 0.7,
+        "hemisphereIntensity": 0.45,
+        "purpleAccent": true,
+        "blueAccent": true
+      },
+      "particles": { "enabled": true, "count": 120 },
+      "animation": { "floating": true, "idle": true, "duration": 800 },
+      "mouse": { "enabled": true, "strength": 0.08 },
+      "scroll": { "enabled": true },
+      "performance": { "mobileEnabled": false, "maxPixelRatio": 1.5 }
+    },
+    {
+      "id": "digital-dimensions",
+      "enabled": true,
+      "model": null,
+      "fallback": null,
+      "container": "#digital-dimensions-scene",
+      "camera": {
+        "fov": 38,
+        "position": [0, 0.5, 8],
+        "target": [0, 0, 0],
+        "enableMouseMovement": true
+      },
+      "lighting": {
+        "ambientIntensity": 0.55,
+        "hemisphereIntensity": 0.4,
+        "purpleAccent": true,
+        "blueAccent": true
+      },
+      "particles": { "enabled": true, "count": 100 },
+      "animation": { "floating": true, "idle": true, "duration": 1000 },
+      "mouse": { "enabled": true, "strength": 0.06 },
+      "scroll": { "enabled": true },
+      "performance": { "mobileEnabled": true, "maxPixelRatio": 1.25 }
+    }
+  ]
+}

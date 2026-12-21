@@ -1,0 +1,7 @@
+{
+  "showcases": [
+    { "id": "wedding-digital-invitation", "slug": "wedding-digital-invitation", "title": "Wedding Digital Invitation", "category": "wedding", "description": "A polished invitation experience for sharing event details, moments and guest information.", "thumbnail": null, "previewImage": null, "demoUrl": null, "features": ["Wedding invitation message", "Event schedule", "Countdown", "Photo gallery", "Guest RSVP"], "themeId": "elegant-floral", "featured": true, "status": "Concept", "order": 1 },
+    { "id": "birthday-surprise-story", "slug": "birthday-surprise-story", "title": "Birthday Surprise Story", "category": "birthday", "description": "An interactive birthday experience for sharing greetings, memories and a personalized reveal.", "thumbnail": null, "previewImage": null, "demoUrl": null, "features": ["Personalized greeting", "Photo memories", "Animated surprise", "Personal messages", "Shareable link"], "themeId": "cute-surprise", "featured": true, "status": "Concept", "order": 2 },
+    { "id": "anniversary-memory", "slug": "anniversary-memory", "title": "Anniversary Memory Story", "category": "anniversary", "description": "A romantic celebration website for relationship memories, milestones and personal messages.", "thumbnail": null, "previewImage": null, "demoUrl": null, "features": ["Relationship timeline", "Memory gallery", "Personal message", "Anniversary date", "Custom theme"], "themeId": "romantic-memories", "featured": true, "status": "Concept", "order": 3 }
+  ]
+}

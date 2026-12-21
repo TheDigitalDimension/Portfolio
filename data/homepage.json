@@ -1,0 +1,54 @@
+{
+  "hero": {
+    "eyebrow": "Digital Agency & Web Development Studio",
+    "headline": "Ideas Into Digital Experiences.",
+    "description": "We create modern websites and digital experiences that help businesses grow and turn creative ideas into something unforgettable.",
+    "primaryButton": { "label": "Explore Our Work", "href": "/projects/" },
+    "secondaryButton": { "label": "Start Your Project", "href": "/contact/" },
+    "sceneId": "digital-dimensions"
+  },
+  "introduction": {
+    "eyebrow": "Who We Are",
+    "heading": "Where Creativity Meets Technology.",
+    "description": "At The Digital Dimension, we transform ideas into meaningful digital solutions. From visually engaging websites to powerful web applications, we combine creativity, technology, and strategic thinking to help businesses establish a stronger digital presence.",
+    "link": { "label": "About The Studio", "href": "/about/" }
+  },
+  "whyChooseUs": {
+    "eyebrow": "Why Choose Us",
+    "heading": "Built for clarity, quality and lasting value.",
+    "description": "A thoughtful process and reusable technical foundation help every digital experience remain useful as your business evolves.",
+    "items": [
+      { "id": "creative-modern", "title": "Creative & Modern Designs", "description": "Distinctive visual direction shaped around your brand and audience." },
+      { "id": "user-focused", "title": "User-Focused Experiences", "description": "Clear journeys, accessible interactions and purposeful layouts." },
+      { "id": "scalable", "title": "Scalable Development", "description": "Maintainable systems designed to grow with future requirements." },
+      { "id": "performance", "title": "Performance Optimization", "description": "Lean assets and efficient code for fast, responsive experiences." },
+      { "id": "responsive", "title": "Responsive Across Devices", "description": "Consistent behavior across mobile, tablet, laptop and desktop." },
+      { "id": "execution", "title": "Reliable Project Execution", "description": "Transparent decisions, structured milestones and careful delivery." }
+    ]
+  },
+  "creativeShowcase": {
+    "eyebrow": "Creative Digital Experiences",
+    "heading": "Built for every kind of digital ambition.",
+    "description": "A flexible foundation for business websites, commerce, corporate platforms, portfolios and custom applications.",
+    "categories": ["Business websites", "E-commerce", "Corporate platforms", "Creative portfolios", "Custom applications"]
+  },
+  "cta": {
+    "eyebrow": "Start a Conversation",
+    "heading": "Have an Idea? Let's Build Something Extraordinary.",
+    "description": "Whether you're starting a new business, improving your digital presence, or building something completely custom, we're ready to turn your vision into reality.",
+    "primaryButton": { "label": "Start Your Project", "href": "/contact/" },
+    "secondaryButton": { "label": "Contact Us", "href": "/contact/" }
+  },
+  "visibility": {
+    "hero": true,
+    "introduction": true,
+    "services": true,
+    "projects": true,
+    "whyChooseUs": true,
+    "process": true,
+    "skills": true,
+    "creativeShowcase": true,
+    "testimonials": true,
+    "cta": true
+  }
+}

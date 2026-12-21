@@ -1,0 +1,10 @@
+{
+  "values": [
+    { "id": "innovation", "title": "Innovation", "description": "Exploring creative ideas and modern technologies to develop better digital solutions.", "icon": null, "order": 1 },
+    { "id": "quality", "title": "Quality", "description": "Maintaining high standards in design, development, performance, and functionality.", "icon": null, "order": 2 },
+    { "id": "creativity", "title": "Creativity", "description": "Approaching every project with original thinking and thoughtful design.", "icon": null, "order": 3 },
+    { "id": "transparency", "title": "Transparency", "description": "Maintaining clear communication and honest collaboration throughout projects.", "icon": null, "order": 4 },
+    { "id": "user-focus", "title": "User Focus", "description": "Prioritizing usability, accessibility, and meaningful user experiences.", "icon": null, "order": 5 },
+    { "id": "continuous-growth", "title": "Continuous Growth", "description": "Learning, improving, and adapting to evolving technologies and industry standards.", "icon": null, "order": 6 }
+  ]
+}

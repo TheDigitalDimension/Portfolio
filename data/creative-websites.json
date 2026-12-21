@@ -1,0 +1,28 @@
+{
+  "categories": [
+    {
+      "id": "wedding",
+      "title": "Wedding Websites",
+      "slug": "wedding",
+      "description": "Personalized digital experiences for weddings.",
+      "examples": [],
+      "active": true
+    },
+    {
+      "id": "birthday",
+      "title": "Birthday Websites",
+      "slug": "birthday",
+      "description": "Personalized digital experiences for birthdays.",
+      "examples": [],
+      "active": true
+    },
+    {
+      "id": "anniversary",
+      "title": "Anniversary Websites",
+      "slug": "anniversary",
+      "description": "Personalized digital experiences for anniversaries.",
+      "examples": [],
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "eyebrow": "What We Do",
+    "heading": "Digital Solutions Built Around Your Vision.",
+    "description": "From professional business websites to creative digital experiences and custom software, we build solutions that help businesses connect, grow, and succeed in the digital world.",
+    "primaryButton": { "label": "Explore Our Services", "href": "#main-services" },
+    "secondaryButton": { "label": "Start Your Project", "href": "/contact/" },
+    "breadcrumb": [{ "label": "Home", "href": "/" }, { "label": "Services", "href": "/services/" }]
+  },
+  "introduction": {
+    "eyebrow": "Our Service Approach",
+    "heading": "Everything You Need to Build Your Digital Presence.",
+    "description": "Every business has different goals and challenges. We bring together creative design, modern development, and technical expertise to deliver digital solutions that match your requirements and create meaningful results.",
+    "highlights": ["Creative direction", "Technical execution", "Ongoing support"]
+  },
+  "process": {
+    "eyebrow": "Our Approach",
+    "heading": "Every Project Deserves the Right Approach.",
+    "steps": [
+      { "id": "requirements", "title": "Understand Your Requirements", "description": "Understand the business, target audience, goals, and project requirements.", "order": 1 },
+      { "id": "solution", "title": "Design the Right Solution", "description": "Plan an appropriate structure, user experience, and visual direction.", "order": 2 },
+      { "id": "develop", "title": "Develop With Purpose", "description": "Build functional and reliable solutions using suitable technologies.", "order": 3 },
+      { "id": "deliver", "title": "Deliver & Improve", "description": "Test, optimize, launch, and improve the final product where required.", "order": 4 }
+    ]
+  },
+  "strengths": {
+    "eyebrow": "Why Work With Us",
+    "heading": "A clear, practical approach to service delivery.",
+    "items": [
+      { "id": "custom", "title": "Customized Solutions", "description": "Project decisions are shaped around real requirements rather than a fixed template." },
+      { "id": "design", "title": "Modern Design Approach", "description": "Clear visual direction creates useful, current, and recognizable experiences." },
+      { "id": "user", "title": "User-Focused Development", "description": "Interfaces prioritize accessibility, usability, and natural interactions." },
+      { "id": "performance", "title": "Performance & Responsiveness", "description": "Responsive layouts and efficient implementation support consistent experiences." },
+      { "id": "communication", "title": "Transparent Communication", "description": "Project scope, decisions, and next steps remain clear throughout delivery." },
+      { "id": "scalable", "title": "Scalable Development Practices", "description": "Maintainable foundations make future improvements more practical." }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Start a Conversation",
+    "heading": "Let's Find the Right Digital Solution for You.",
+    "description": "Whether you need a professional website, a creative digital experience, custom software, or ongoing technical support, we're ready to understand your requirements and help bring your ideas to life.",
+    "primaryButton": { "label": "Start Your Project", "href": "/contact/" },
+    "secondaryButton": { "label": "Contact Our Team", "href": "/contact/" }
+  },
+  "visibility": { "hero": true, "introduction": true, "services": true, "process": true, "strengths": true, "faqs": true, "cta": true }
+}
