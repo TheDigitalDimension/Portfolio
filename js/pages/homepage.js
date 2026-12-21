@@ -2,6 +2,26 @@ import { loadMultipleJSON } from '../core/data-loader.js';
 import { createElement, query } from '../core/dom.js';
 import { resolveRouteUrl } from '../core/helpers.js';
 
+const logoIconUrl = new URL('../../assets/images/logo/icon.jpeg', import.meta.url).href;
+const homeImages = {
+  business: new URL('../../assets/images/general/business.jfif', import.meta.url).href,
+  creative: new URL('../../assets/images/general/creative.jfif', import.meta.url).href,
+  realEstate: new URL('../../assets/images/general/other.jfif', import.meta.url).href,
+  website: new URL('../../assets/images/general/website.jfif', import.meta.url).href
+};
+const featuredProjectImages = {
+  'Real Estate': homeImages.realEstate,
+  'Business Website': homeImages.business,
+  'Creative Website': homeImages.creative
+};
+const showcaseImages = {
+  'Business websites': { src: homeImages.website, alt: 'Corporate website displayed on a desktop monitor' },
+  'E-commerce': { src: homeImages.business, alt: 'Printing and branding e-commerce website' },
+  'Corporate platforms': { src: homeImages.realEstate, alt: 'Responsive real estate website and mobile layout' },
+  'Creative portfolios': { src: homeImages.creative, alt: 'Personalized wedding website displayed on a phone' },
+  'Custom applications': { src: homeImages.website, alt: 'Digital product interface displayed on a desktop monitor' }
+};
+
 function createHeader(eyebrow, heading, description, centered = false) {
   const header = createElement('header', { className: `section-header ${centered ? 'section-header-center' : ''}` });
   if (eyebrow) header.append(createElement('span', { className: 'eyebrow', text: eyebrow }));
@@ -55,6 +75,36 @@ export async function initializeHomepage(appContext) {
     copy.append(actions);
 
     const scene = createElement('div', { className: 'home-hero-scene three-preview three-fallback', attributes: { id: 'digital-dimensions-scene', 'aria-label': 'Abstract digital dimensions visualization' } });
+    const artwork = createElement('div', { className: 'hero-artwork' });
+    artwork.append(createElement('span', { className: 'hero-art-orbit hero-art-orbit-one', attributes: { 'aria-hidden': 'true' } }));
+    artwork.append(createElement('span', { className: 'hero-art-orbit hero-art-orbit-two', attributes: { 'aria-hidden': 'true' } }));
+
+    const logoCard = createElement('div', { className: 'hero-artwork-logo' });
+    logoCard.append(createElement('img', {
+      attributes: {
+        src: logoIconUrl,
+        alt: 'The Digital Dimension logo',
+        width: '1024',
+        height: '1024',
+        fetchpriority: 'high'
+      }
+    }));
+    artwork.append(logoCard);
+
+    const designBadge = createElement('div', { className: 'hero-artwork-badge hero-artwork-badge-design' });
+    designBadge.append(createElement('span', { className: 'hero-artwork-dot', attributes: { 'aria-hidden': 'true' } }));
+    designBadge.append(createElement('span', { text: 'Design that stands out' }));
+    artwork.append(designBadge);
+
+    const buildBadge = createElement('div', { className: 'hero-artwork-badge hero-artwork-badge-build' });
+    buildBadge.append(createElement('span', { className: 'hero-artwork-symbol', text: '</>', attributes: { 'aria-hidden': 'true' } }));
+    buildBadge.append(createElement('span', { text: "Made for what's next" }));
+    artwork.append(buildBadge);
+
+    const artworkCaption = createElement('p', { className: 'hero-artwork-caption', text: 'CREATIVE THINKING  ·  DIGITAL CRAFT' });
+    artwork.append(artworkCaption);
+    scene.append(artwork);
+
     inner.append(copy, scene);
     hero.append(inner);
 
@@ -105,7 +155,10 @@ export async function initializeHomepage(appContext) {
         card.append(createElement('p', { text: service.description }));
         if (service.features?.length) {
           const tags = createElement('ul', { className: 'capability-tags', attributes: { 'aria-label': 'Key capabilities' } });
-          service.features.forEach((feature) => tags.append(createElement('li', { text: feature })));
+          service.features.slice(0, 3).forEach((feature) => tags.append(createElement('li', { text: feature })));
+          if (service.features.length > 3) {
+            tags.append(createElement('li', { className: 'capability-more', text: `+${service.features.length - 3} more` }));
+          }
           card.append(tags);
         }
         card.append(createLink('Explore Service', '/services/', 'button button-text'));
@@ -129,15 +182,17 @@ export async function initializeHomepage(appContext) {
 
       featured.slice(0, 4).forEach((project, index) => {
         const card = createElement('article', { className: `home-project-card ${index === 0 ? 'home-project-featured' : ''}` });
-        if (project.image) {
-          const image = createElement('img', { attributes: { src: project.image, alt: project.title, loading: 'lazy' } });
+        const projectTitle = project.title || project.name || 'Featured Project';
+        const previewImage = project.image || featuredProjectImages[project.category];
+        if (previewImage) {
+          const image = createElement('img', { attributes: { src: previewImage, alt: `${projectTitle} project preview`, loading: 'lazy', decoding: 'async' } });
           card.append(image);
         } else {
           card.append(createElement('div', { className: 'project-placeholder', text: project.category || 'Project Preview' }));
         }
         const copy = createElement('div', { className: 'home-project-copy' });
         copy.append(createElement('p', { className: 'eyebrow', text: project.category }));
-        copy.append(createElement('h3', { text: project.title }));
+        copy.append(createElement('h3', { text: projectTitle }));
         copy.append(createElement('p', { text: project.description }));
         copy.append(createLink('View Project', `/projects/detail/?project=${encodeURIComponent(project.slug)}`, 'button button-text'));
         card.append(copy);
@@ -220,7 +275,27 @@ export async function initializeHomepage(appContext) {
         revealElement(group);
         grid.append(group);
       });
-      inner.append(grid);
+      const layout = createElement('div', { className: 'home-skills-layout' });
+      const visual = createElement('div', { className: 'home-skills-visual' });
+      visual.append(createElement('img', {
+        attributes: {
+          src: homeImages.website,
+          alt: 'Corporate website design displayed on a desktop monitor',
+          loading: 'lazy',
+          decoding: 'async'
+        }
+      }));
+      const visualCopy = createElement('div', { className: 'home-skills-visual-copy' });
+      visualCopy.append(createElement('span', { className: 'eyebrow', text: 'Design to deployment' }));
+      visualCopy.append(createElement('h3', { text: 'A practical toolkit for digital products.' }));
+      const visualTags = createElement('ul', { className: 'home-skills-visual-tags', attributes: { 'aria-label': 'Featured technologies' } });
+      ['HTML5', 'CSS3', 'JavaScript', 'Three.js'].forEach((technology) => {
+        visualTags.append(createElement('li', { text: technology }));
+      });
+      visualCopy.append(visualTags);
+      visual.append(visualCopy);
+      layout.append(visual, grid);
+      inner.append(layout);
       section.append(inner);
       main.append(section);
     }
@@ -234,6 +309,17 @@ export async function initializeHomepage(appContext) {
     const showcase = createElement('div', { className: 'creative-showcase-grid' });
     categories.forEach((category, index) => {
       const item = createElement('article', { className: `creative-showcase-item creative-showcase-item-${index + 1}` });
+      const visual = showcaseImages[category];
+      if (visual) {
+        item.append(createElement('img', {
+          attributes: {
+            src: visual.src,
+            alt: visual.alt,
+            loading: 'lazy',
+            decoding: 'async'
+          }
+        }));
+      }
       item.append(createElement('span', { className: 'creative-number', text: String(index + 1).padStart(2, '0') }));
       item.append(createElement('h3', { text: category }));
       revealElement(item);
