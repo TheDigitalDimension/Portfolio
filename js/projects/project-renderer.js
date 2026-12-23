@@ -94,7 +94,7 @@ export function renderProjectDetail(main, projectData, project) {
 
   const technologies = project.technologies || [];
   if (technologies.length) {
-    information.append(createElement('h3', { className: 'project-detail-subheading', text: 'Technologies' }));
+    information.append(createElement('h3', { className: 'project-detail-subheading', text: project.technologyContext || 'Technologies' }));
     const list = createElement('ul', { className: 'project-tech-list' });
     technologies.forEach((technology) => list.append(createElement('li', { text: typeof technology === 'string' ? technology : technology.name })));
     information.append(list);
@@ -148,7 +148,7 @@ export function renderProjectDetail(main, projectData, project) {
   if (technologies.length) {
     const techSection = createElement('section', { className: 'project-detail-technologies section section-alternate' });
     const inner = createElement('div', { className: 'container' });
-    inner.append(createElement('h2', { className: 'section-title', text: 'Technology Behind the Project' }));
+    inner.append(createElement('h2', { className: 'section-title', text: project.technologyContext ? 'Suggested Technology Stack' : 'Technology Behind the Project' }));
     const grid = createElement('div', { className: 'project-detail-tech-grid' });
     technologies.forEach((technology) => {
       const card = createElement('article', { className: 'project-tech-card glass-surface' });

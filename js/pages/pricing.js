@@ -108,10 +108,16 @@ export async function initializePricing(appContext) {
   copy.append(createElement('p', { className: 'caption', text: 'Packages can be customized according to scope, features and project requirements.' }));
 
   const visual = createElement('div', { className: 'pricing-hero-visual', attributes: { 'aria-hidden': 'true' } });
-  ['Business', 'Creative', 'Custom'].forEach((label, index) => {
+  const previewDetails = [
+    { label: 'Business', detail: 'Built for growing teams' },
+    { label: 'Creative', detail: 'Made for meaningful moments' },
+    { label: 'Custom', detail: 'Tailored to your goals' }
+  ];
+  previewDetails.forEach(({ label, detail }, index) => {
     const card = createElement('div', { className: `pricing-preview-card preview-${index + 1}` });
-    card.append(createElement('span', { text: String(index + 1).padStart(2, '0') }));
+    card.append(createElement('span', { className: 'pricing-preview-index', text: String(index + 1).padStart(2, '0') }));
     card.append(createElement('strong', { text: label }));
+    card.append(createElement('span', { className: 'pricing-preview-detail', text: detail }));
     visual.append(card);
   });
   heroInner.append(copy, visual);

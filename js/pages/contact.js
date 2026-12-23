@@ -2,12 +2,65 @@ import { loadMultipleJSON } from '../core/data-loader.js';
 import { createElement, query } from '../core/dom.js';
 import { resolveRouteUrl } from '../core/helpers.js';
 
-function createHeader(eyebrow, heading, description = '', centered = false) {
+function createHeader(eyebrow, heading, description = '', centered = false, level = 2) {
   const header = createElement('header', { className: `section-header ${centered ? 'section-header-center' : ''}` });
   if (eyebrow) header.append(createElement('span', { className: 'eyebrow', text: eyebrow }));
-  header.append(createElement('h1', { className: 'hero-heading', text: heading }));
+  const isHeroHeading = level === 1;
+  header.append(createElement(isHeroHeading ? 'h1' : 'h2', { className: isHeroHeading ? 'hero-heading' : 'section-title', text: heading }));
   if (description) header.append(createElement('p', { className: 'lead', text: description }));
   return header;
+}
+
+function createContactHeroVisual() {
+  const visual = createElement('div', { className: 'contact-hero-visual', attributes: { 'aria-hidden': 'true' } });
+  const frame = createElement('div', { className: 'contact-visual-frame' });
+  const toolbar = createElement('div', { className: 'contact-visual-toolbar' });
+  const dots = createElement('span', { className: 'contact-visual-dots' });
+  for (let index = 0; index < 3; index += 1) dots.append(createElement('span'));
+  toolbar.append(dots, createElement('span', { className: 'contact-visual-label', text: 'PROJECT JOURNEY' }));
+
+  const message = createElement('div', { className: 'contact-visual-message' });
+  const messageMark = createElement('span', { className: 'contact-visual-message-mark', text: '@' });
+  const messageCopy = createElement('div', { className: 'contact-visual-message-copy' });
+  messageCopy.append(createElement('span', { className: 'contact-visual-kicker', text: 'A conversation starts here' }));
+  messageCopy.append(createElement('strong', { text: 'Tell us about your idea' }));
+  messageCopy.append(createElement('p', { text: 'A few details can turn a big idea into a clear next step.' }));
+  message.append(messageMark, messageCopy);
+
+  const steps = createElement('div', { className: 'contact-visual-steps' });
+  [
+    ['01', 'Share your brief'],
+    ['02', 'Explore the scope'],
+    ['03', 'Plan what is next']
+  ].forEach(([number, label]) => {
+    const step = createElement('div', { className: 'contact-visual-step' });
+    step.append(createElement('span', { text: number }));
+    step.append(createElement('strong', { text: label }));
+    steps.append(step);
+  });
+
+  const footer = createElement('div', { className: 'contact-visual-footer' });
+  footer.append(createElement('span', { className: 'contact-visual-status-mark' }));
+  footer.append(createElement('span', { text: 'Business & creative projects' }));
+  frame.append(toolbar, message, steps, footer);
+
+  const note = createElement('div', { className: 'contact-visual-note contact-visual-note-top' });
+  note.append(createElement('span', { className: 'contact-visual-note-mark', text: '01' }));
+  note.append(createElement('span', { text: 'Your idea, in focus' }));
+  const quote = createElement('div', { className: 'contact-visual-note contact-visual-note-bottom' });
+  quote.append(createElement('span', { className: 'contact-visual-quote-mark', text: '“' }));
+  quote.append(createElement('span', { text: 'Thoughtful from day one' }));
+
+  visual.append(frame, note, quote);
+  return visual;
+}
+
+function appendMethodIcon(card, label, variant) {
+  card.append(createElement('span', {
+    className: `contact-method-icon contact-method-icon-${variant}`,
+    attributes: { 'aria-hidden': 'true' },
+    text: label
+  }));
 }
 
 function setFieldError(field, message) {
@@ -195,8 +248,11 @@ export async function initializeContact(appContext) {
   main.replaceChildren();
 
   const hero = createElement('section', { className: 'contact-hero section bg-cinematic', attributes: { 'aria-labelledby': 'contact-hero-title' } });
-  const heroInner = createElement('div', { className: 'container' });
-  heroInner.append(createHeader('Contact The Digital Dimension', "Let's Build Something Great Together.", 'Discuss a business website, creative website or custom digital project. Share your idea and receive guidance toward a suitable quotation.'));
+  const heroInner = createElement('div', { className: 'contact-hero-inner container' });
+  const heroCopy = createElement('div', { className: 'contact-hero-copy' });
+  const heroHeader = createHeader('Contact The Digital Dimension', "Let's Build Something Great Together.", 'Discuss a business website, creative website or custom digital project. Share your idea and receive guidance toward a suitable quotation.', false, 1);
+  heroHeader.querySelector('h1').id = 'contact-hero-title';
+  heroCopy.append(heroHeader);
 
   const heroActions = createElement('div', { className: 'contact-hero-actions' });
   const formLink = createElement('a', { className: 'button button-gradient', attributes: { href: '#inquiry-form' }, text: 'Start Your Project' });
@@ -207,7 +263,8 @@ export async function initializeContact(appContext) {
     const digits = String(whatsapp.number).replace(/[^0-9]/g, '');
     if (digits) heroActions.append(createElement('a', { className: 'button button-outline', attributes: { href: `https://wa.me/${digits}`, target: '_blank', rel: 'noopener noreferrer' }, text: 'Chat on WhatsApp' }));
   }
-  heroInner.append(heroActions);
+  heroCopy.append(heroActions);
+  heroInner.append(heroCopy, createContactHeroVisual());
   hero.append(heroInner);
   main.append(hero);
 
@@ -218,6 +275,7 @@ export async function initializeContact(appContext) {
 
   if (contact.email) {
     const card = createElement('article', { className: 'contact-method-card glass-surface' });
+    appendMethodIcon(card, '@', 'email');
     card.append(createElement('h2', { text: 'Email' }));
     card.append(createElement('p', { text: contact.email }));
     card.append(createElement('a', { className: 'button button-text', attributes: { href: `mailto:${contact.email}` }, text: 'Send Email' }));
@@ -227,6 +285,7 @@ export async function initializeContact(appContext) {
     const digits = String(whatsapp.number).replace(/[^0-9]/g, '');
     if (digits) {
       const card = createElement('article', { className: 'contact-method-card glass-surface' });
+      appendMethodIcon(card, 'WA', 'whatsapp');
       card.append(createElement('h2', { text: 'WhatsApp' }));
       card.append(createElement('p', { text: 'Start a direct project conversation.' }));
       card.append(createElement('a', { className: 'button button-text', attributes: { href: `https://wa.me/${digits}`, target: '_blank', rel: 'noopener noreferrer' }, text: 'Open WhatsApp' }));
@@ -235,6 +294,7 @@ export async function initializeContact(appContext) {
   }
   if (contact.phone) {
     const card = createElement('article', { className: 'contact-method-card glass-surface' });
+    appendMethodIcon(card, 'TEL', 'phone');
     card.append(createElement('h2', { text: 'Phone' }));
     card.append(createElement('p', { text: contact.phone }));
     card.append(createElement('a', { className: 'button button-text', attributes: { href: `tel:${String(contact.phone).replace(/[^+0-9]/g, '')}` }, text: 'Call' }));
@@ -242,12 +302,14 @@ export async function initializeContact(appContext) {
   }
   if (contact.location) {
     const card = createElement('article', { className: 'contact-method-card glass-surface' });
+    appendMethodIcon(card, 'PIN', 'location');
     card.append(createElement('h2', { text: 'Location' }));
     card.append(createElement('p', { text: contact.location }));
     cards.append(card);
   }
   if (contact.businessAvailability?.visible) {
     const card = createElement('article', { className: 'contact-method-card glass-surface' });
+    appendMethodIcon(card, '24/7', 'availability');
     card.append(createElement('h2', { text: 'Availability' }));
     card.append(createElement('p', { text: contact.businessAvailability.text || 'Availability information' }));
     cards.append(card);
@@ -262,11 +324,21 @@ export async function initializeContact(appContext) {
   const inquiry = createElement('section', { className: 'contact-section section section-alternate', attributes: { id: 'inquiry-form' } });
   const inquiryInner = createElement('div', { className: 'contact-inquiry-layout container' });
   const formSide = createElement('div', { className: 'contact-form-side' });
-  formSide.append(createHeader('Project Inquiry', 'Tell us what you want to create.', 'Complete the relevant form and review it before opening WhatsApp.', true));
+  formSide.append(createHeader('Project Inquiry', 'Tell us what you want to create.', 'Complete the form that best fits your idea and share the details that will help us understand your project.', true));
 
   const tabs = createElement('div', { className: 'contact-inquiry-tabs', attributes: { role: 'tablist', 'aria-label': 'Inquiry type' } });
-  const businessTab = createElement('button', { className: 'contact-inquiry-tab is-active', attributes: { type: 'button', role: 'tab', 'aria-selected': 'true', 'aria-controls': 'business-inquiry-panel', id: 'business-inquiry-tab' }, text: 'Business Website' });
-  const creativeTab = createElement('button', { className: 'contact-inquiry-tab', attributes: { type: 'button', role: 'tab', 'aria-selected': 'false', 'aria-controls': 'creative-inquiry-panel', id: 'creative-inquiry-tab' }, text: 'Creative Website' });
+  const businessTab = createElement('button', { className: 'contact-inquiry-tab is-active', attributes: { type: 'button', role: 'tab', 'aria-selected': 'true', 'aria-controls': 'business-inquiry-panel', id: 'business-inquiry-tab' } });
+  businessTab.append(createElement('span', { className: 'contact-tab-index', text: '01' }));
+  const businessTabCopy = createElement('span', { className: 'contact-tab-copy' });
+  businessTabCopy.append(createElement('strong', { text: 'Business Website' }));
+  businessTabCopy.append(createElement('small', { text: 'For brands and teams' }));
+  businessTab.append(businessTabCopy);
+  const creativeTab = createElement('button', { className: 'contact-inquiry-tab', attributes: { type: 'button', role: 'tab', 'aria-selected': 'false', 'aria-controls': 'creative-inquiry-panel', id: 'creative-inquiry-tab' } });
+  creativeTab.append(createElement('span', { className: 'contact-tab-index', text: '02' }));
+  const creativeTabCopy = createElement('span', { className: 'contact-tab-copy' });
+  creativeTabCopy.append(createElement('strong', { text: 'Creative Website' }));
+  creativeTabCopy.append(createElement('small', { text: 'For moments and celebrations' }));
+  creativeTab.append(creativeTabCopy);
   tabs.append(businessTab, creativeTab);
   formSide.append(tabs);
 
@@ -379,6 +451,30 @@ export async function initializeContact(appContext) {
   inquiryInner.append(formSide);
 
   const aside = createElement('aside', { className: 'contact-aside' });
+  const processCard = createElement('div', { className: 'contact-process-card glass-highlight' });
+  processCard.append(createElement('span', { className: 'eyebrow', text: 'A clear next step' }));
+  processCard.append(createElement('h2', { text: 'From idea to a plan.' }));
+  processCard.append(createElement('p', { text: 'Start with the essentials. We can shape the details together.' }));
+  const processList = createElement('ol', { className: 'contact-process-list' });
+  [
+    ['Share your brief', 'Tell us what you have in mind.'],
+    ['Explore the scope', 'Outline the features and priorities.'],
+    ['Plan what is next', 'Review the direction and quotation.']
+  ].forEach(([title, description], index) => {
+    const item = createElement('li');
+    item.append(createElement('span', { className: 'contact-process-number', text: String(index + 1).padStart(2, '0') }));
+    const copy = createElement('div');
+    copy.append(createElement('strong', { text: title }));
+    copy.append(createElement('span', { text: description }));
+    item.append(copy);
+    processList.append(item);
+  });
+  processCard.append(processList);
+  if (contact.email) {
+    processCard.append(createElement('a', { className: 'button button-outline', attributes: { href: `mailto:${contact.email}` }, text: 'Email your project brief' }));
+  }
+  aside.append(processCard);
+
   if (whatsapp?.visible && whatsapp?.number) {
     const digits = String(whatsapp.number).replace(/[^0-9]/g, '');
     if (digits) {

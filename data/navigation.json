@@ -1,18 +1,18 @@
 {
   "main": [
     { "label": "Home", "url": "/", "order": 1, "active": true },
-    { "label": "About", "url": "/about/", "order": 2, "active": true },
-    { "label": "Services", "url": "/services/", "order": 3, "active": true },
-    { "label": "Projects", "url": "/projects/", "order": 4, "active": true },
-    { "label": "Creative Websites", "url": "/creative-websites/", "order": 5, "active": true },
-    { "label": "Pricing", "url": "/pricing/", "order": 6, "active": true },
-    { "label": "Contact", "url": "/contact/", "order": 7, "active": true }
+    { "label": "About", "url": "about", "order": 2, "active": true },
+    { "label": "Services", "url": "services", "order": 3, "active": true },
+    { "label": "Projects", "url": "projects", "order": 4, "active": true },
+    { "label": "Creative Websites", "url": "creative-websites", "order": 5, "active": true },
+    { "label": "Pricing", "url": "pricing", "order": 6, "active": true },
+    { "label": "Contact", "url": "contact", "order": 7, "active": true }
   ],
   "footer": [
-    { "label": "About", "url": "/about/", "order": 1, "active": true },
-    { "label": "Services", "url": "/services/", "order": 2, "active": true },
-    { "label": "Projects", "url": "/projects/", "order": 3, "active": true },
-    { "label": "Contact", "url": "/contact/", "order": 4, "active": true }
+    { "label": "About", "url": "about", "order": 1, "active": true },
+    { "label": "Services", "url": "services", "order": 2, "active": true },
+    { "label": "Projects", "url": "projects", "order": 3, "active": true },
+    { "label": "Contact", "url": "contact", "order": 4, "active": true }
   ],
   "activeState": { "matchExact": true, "includeNestedRoutes": true }
 }

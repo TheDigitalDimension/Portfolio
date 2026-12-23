@@ -14,12 +14,81 @@ function projectMatches(project, category, search) {
   const categoryMatch = category === 'All Projects' || project.category === category;
   const normalizedSearch = search.trim().toLowerCase();
   if (!normalizedSearch) return categoryMatch;
-  const searchable = [project.name, project.category, project.shortDescription, project.description, ...(project.technologies || []), ...(project.tags || [])].filter(Boolean).join(' ').toLowerCase();
+  const technologies = (project.technologies || []).map((technology) => typeof technology === 'string' ? technology : technology.name);
+  const searchable = [project.name, project.category, project.shortDescription, project.description, ...technologies, ...(project.tags || [])].filter(Boolean).join(' ').toLowerCase();
   return categoryMatch && searchable.includes(normalizedSearch);
 }
 
 function revealElement(element) {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) element.classList.add('projects-reveal');
+}
+
+function getProjectArtType(project) {
+  const projectTypes = {
+    'primestone-estates': 'property',
+    'primeoffset-printing': 'printing',
+    'wedding-invitation': 'wedding',
+    'birthday-surprise': 'birthday',
+    'school-website': 'education',
+    'pos-dashboard': 'software'
+  };
+  return projectTypes[project.slug] || 'digital';
+}
+
+function createProjectArtwork(project, className = 'project-card-artwork') {
+  const type = getProjectArtType(project);
+  const artwork = createElement('div', { className: `project-artwork ${className} project-artwork-${type}`, attributes: { 'aria-hidden': 'true' } });
+  const browser = createElement('div', { className: 'project-art-browser' });
+  browser.append(createElement('span', { className: 'project-art-dots', text: '•••' }));
+  browser.append(createElement('span', { className: 'project-art-category', text: project.category }));
+
+  const stage = createElement('div', { className: 'project-art-stage' });
+  if (type === 'property') {
+    const house = createElement('div', { className: 'project-art-house' });
+    house.append(createElement('span', { className: 'project-art-house-roof' }));
+    house.append(createElement('span', { className: 'project-art-house-body' }));
+    const listing = createElement('div', { className: 'project-art-floating-card' });
+    listing.append(createElement('span', { text: 'FEATURED PROPERTY' }));
+    listing.append(createElement('strong', { text: '3 bed · 2 bath' }));
+    stage.append(createElement('span', { className: 'project-art-sun' }), house, listing);
+  } else if (type === 'printing') {
+    const printSheet = createElement('div', { className: 'project-art-print-sheet' });
+    printSheet.append(createElement('span', { className: 'project-art-print-mark', text: 'PRINT' }));
+    printSheet.append(createElement('span', { className: 'project-art-print-line' }));
+    printSheet.append(createElement('span', { className: 'project-art-print-line' }));
+    stage.append(printSheet, createElement('span', { className: 'project-art-package' }));
+    const palette = createElement('div', { className: 'project-art-palette' });
+    ['cyan', 'magenta', 'yellow', 'black'].forEach((color) => palette.append(createElement('span', { className: `ink-${color}` })));
+    stage.append(palette);
+  } else if (type === 'wedding' || type === 'birthday') {
+    const invitation = createElement('div', { className: 'project-art-invitation' });
+    invitation.append(createElement('span', { className: 'project-art-invitation-ring' }));
+    invitation.append(createElement('span', { className: 'project-art-invitation-flourish', text: type === 'wedding' ? '✦' : '✳' }));
+    invitation.append(createElement('strong', { text: type === 'wedding' ? 'SAVE THE DATE' : 'A DAY TO CELEBRATE' }));
+    invitation.append(createElement('span', { text: type === 'wedding' ? 'A little moment, made personal' : 'A surprise made just for you' }));
+    stage.append(invitation);
+  } else if (type === 'education') {
+    const school = createElement('div', { className: 'project-art-school' });
+    school.append(createElement('span', { className: 'project-art-school-roof' }));
+    const columns = createElement('div', { className: 'project-art-school-columns' });
+    for (let index = 0; index < 4; index += 1) columns.append(createElement('span'));
+    school.append(columns);
+    school.append(createElement('span', { className: 'project-art-school-steps' }));
+    stage.append(school);
+  } else {
+    const dashboard = createElement('div', { className: 'project-art-dashboard' });
+    dashboard.append(createElement('span', { className: 'project-art-dashboard-stat' }));
+    dashboard.append(createElement('span', { className: 'project-art-dashboard-total', text: 'Sales overview' }));
+    const chart = createElement('div', { className: 'project-art-dashboard-chart' });
+    [35, 58, 44, 75, 52, 88, 66].forEach((height) => {
+      chart.append(createElement('span', { attributes: { style: `--bar-height: ${height}%` } }));
+    });
+    dashboard.append(chart);
+    stage.append(dashboard);
+  }
+
+  artwork.append(browser, stage);
+  return artwork;
 }
 
 export function createProjectCard(project, featured = false) {
@@ -29,10 +98,7 @@ export function createProjectCard(project, featured = false) {
   if (project.thumbnail || project.mainImage) {
     visual.append(createElement('img', { attributes: { src: project.thumbnail || project.mainImage, alt: `${project.name} project preview`, loading: 'lazy' } }));
   } else {
-    const placeholder = createElement('div', { className: 'project-card-placeholder' });
-    placeholder.append(createElement('span', { text: project.category }));
-    placeholder.append(createElement('strong', { text: project.name }));
-    visual.append(placeholder);
+    visual.append(createProjectArtwork(project));
   }
 
   if (project.gallery?.length) {
@@ -46,8 +112,9 @@ export function createProjectCard(project, featured = false) {
   copy.append(createElement('p', { text: project.shortDescription || project.description }));
 
   if (project.technologies?.length) {
-    const technologies = createElement('ul', { className: 'project-tech-list', attributes: { 'aria-label': 'Technologies used' } });
-    project.technologies.forEach((technology) => technologies.append(createElement('li', { text: technology })));
+    const technologies = createElement('ul', { className: 'project-tech-list', attributes: { 'aria-label': project.technologyContext || 'Technologies used' } });
+    if (project.technologyContext) copy.append(createElement('span', { className: 'project-tech-context', text: project.technologyContext }));
+    project.technologies.forEach((technology) => technologies.append(createElement('li', { text: typeof technology === 'string' ? technology : technology.name })));
     copy.append(technologies);
   }
 
@@ -143,6 +210,7 @@ export async function initializeProjects(appContext) {
   const visual = createElement('div', { className: 'projects-hero-visual', attributes: { 'aria-hidden': 'true' } });
   projects.slice(0, 3).forEach((project, index) => {
     const preview = createElement('div', { className: `portfolio-preview preview-${index + 1}` });
+    preview.append(createProjectArtwork(project, 'portfolio-project-artwork'));
     preview.append(createElement('span', { text: project.category }));
     preview.append(createElement('strong', { text: project.name }));
     visual.append(preview);
@@ -160,6 +228,13 @@ export async function initializeProjects(appContext) {
   introductionVisual.append(createElement('div', { className: 'portfolio-orbit orbit-a' }));
   introductionVisual.append(createElement('div', { className: 'portfolio-orbit orbit-b' }));
   introductionVisual.append(createElement('div', { className: 'portfolio-mark', text: 'DD' }));
+  introductionVisual.append(createElement('span', { className: 'portfolio-orbit-label portfolio-orbit-label-design', text: 'DESIGN' }));
+  introductionVisual.append(createElement('span', { className: 'portfolio-orbit-label portfolio-orbit-label-build', text: 'BUILD' }));
+  introductionVisual.append(createElement('span', { className: 'portfolio-orbit-label portfolio-orbit-label-story', text: 'STORY' }));
+  const introductionNote = createElement('div', { className: 'portfolio-visual-note' });
+  introductionNote.append(createElement('span', { className: 'portfolio-visual-note-mark', attributes: { 'aria-hidden': 'true' } }));
+  introductionNote.append(createElement('span', { text: 'Ideas, shaped with purpose' }));
+  introductionVisual.append(introductionNote);
   introductionInner.append(introductionVisual);
   introduction.append(introductionInner);
   main.append(introduction);

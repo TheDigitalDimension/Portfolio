@@ -27,6 +27,83 @@ function formatPricing(pricing) {
   return 'Request a Custom Quote';
 }
 
+function createServiceVisual(service, index) {
+  const visual = createElement('div', {
+    className: `primary-service-visual service-visual-${index + 1}`,
+    attributes: { 'aria-hidden': 'true' }
+  });
+
+  if (service.image) {
+    visual.append(createElement('img', { attributes: { src: service.image, alt: '', loading: 'lazy' } }));
+    return visual;
+  }
+
+  const labels = [
+    { type: 'website', eyebrow: 'WEB DESIGN', title: 'A stronger online presence', note: 'Designed around your business' },
+    { type: 'creative', eyebrow: 'CREATIVE EXPERIENCE', title: 'A day to remember', note: 'Made personal, made memorable' },
+    { type: 'software', eyebrow: 'BUSINESS SOFTWARE', title: 'Your work, in sync', note: 'One place for every workflow' },
+    { type: 'mobile', eyebrow: 'MOBILE APP', title: 'Your business on the move', note: 'Everything within reach' },
+    { type: 'maintenance', eyebrow: 'SITE HEALTH', title: 'Looking good from here', note: 'Your website, cared for' }
+  ];
+  const art = labels[index % labels.length];
+  const frame = createElement('div', { className: `service-artwork service-artwork-${art.type}` });
+  const toolbar = createElement('div', { className: 'service-art-toolbar' });
+  const dots = createElement('span', { className: 'service-art-dots', text: '•••' });
+  toolbar.append(dots, createElement('span', { className: 'service-art-label', text: art.eyebrow }));
+
+  const canvas = createElement('div', { className: 'service-art-canvas' });
+  const composition = createElement('div', { className: 'service-art-composition' });
+  composition.append(createElement('span', { className: 'service-art-kicker', text: service.category }));
+  composition.append(createElement('strong', { className: 'service-art-title', text: art.title }));
+
+  if (art.type === 'website') {
+    const preview = createElement('div', { className: 'art-website-preview' });
+    preview.append(createElement('span', { className: 'art-website-brand', text: 'YOUR BRAND' }));
+    preview.append(createElement('span', { className: 'art-website-heading' }));
+    preview.append(createElement('span', { className: 'art-website-copy' }));
+    preview.append(createElement('span', { className: 'art-website-button' }));
+    preview.append(createElement('span', { className: 'art-website-image' }));
+    composition.append(preview);
+  } else if (art.type === 'creative') {
+    const invitation = createElement('div', { className: 'art-invitation' });
+    invitation.append(createElement('span', { className: 'art-invitation-spark', text: '✦' }));
+    invitation.append(createElement('span', { className: 'art-invitation-ring' }));
+    invitation.append(createElement('span', { className: 'art-invitation-caption', text: 'YOU’RE INVITED' }));
+    invitation.append(createElement('span', { className: 'art-invitation-date', text: 'A SPECIAL DAY' }));
+    composition.append(invitation);
+  } else if (art.type === 'software') {
+    const dashboard = createElement('div', { className: 'art-dashboard' });
+    dashboard.append(createElement('span', { className: 'art-dashboard-stat' }));
+    dashboard.append(createElement('span', { className: 'art-dashboard-chart' }));
+    dashboard.append(createElement('span', { className: 'art-dashboard-row' }));
+    dashboard.append(createElement('span', { className: 'art-dashboard-row' }));
+    composition.append(dashboard);
+  } else if (art.type === 'mobile') {
+    const phone = createElement('div', { className: 'art-phone' });
+    phone.append(createElement('span', { className: 'art-phone-notch' }));
+    phone.append(createElement('span', { className: 'art-phone-greeting', text: 'Good morning' }));
+    phone.append(createElement('span', { className: 'art-phone-card' }));
+    phone.append(createElement('span', { className: 'art-phone-row' }));
+    phone.append(createElement('span', { className: 'art-phone-row' }));
+    composition.append(phone);
+  } else {
+    const health = createElement('div', { className: 'art-health' });
+    health.append(createElement('span', { className: 'art-health-indicator' }));
+    health.append(createElement('span', { className: 'art-health-status', text: 'All systems healthy' }));
+    health.append(createElement('span', { className: 'art-health-chart' }));
+    health.append(createElement('span', { className: 'art-health-metric', text: 'Performance optimized' }));
+    composition.append(health);
+  }
+
+  const badge = createElement('div', { className: 'service-art-badge' });
+  badge.append(createElement('span', { className: 'service-art-badge-mark', attributes: { 'aria-hidden': 'true' } }));
+  badge.append(createElement('span', { text: art.note }));
+  frame.append(toolbar, canvas);
+  canvas.append(composition, badge);
+  visual.append(frame);
+  return visual;
+}
+
 export async function initializeServices(appContext) {
   const main = query('#main-content[data-page="services"]');
   if (!main) return;
@@ -72,7 +149,14 @@ export async function initializeServices(appContext) {
     const screen = createElement('div', { className: 'services-interface' });
     screen.append(createElement('span', { className: 'interface-dots', text: 'DD' }));
     screen.append(createElement('div', { className: 'interface-preview-grid' }));
+    const heroBadge = createElement('div', { className: 'interface-floating-card' });
+    heroBadge.append(createElement('span', { className: 'interface-floating-mark', attributes: { 'aria-hidden': 'true' } }));
+    heroBadge.append(createElement('span', { text: 'Built with purpose' }));
+    const heroMetric = createElement('div', { className: 'interface-floating-metric' });
+    heroMetric.append(createElement('span', { text: 'One digital partner' }));
+    heroMetric.append(createElement('strong', { text: 'From idea to launch' }));
     visual.append(screen);
+    visual.append(heroBadge, heroMetric);
 
     inner.append(breadcrumb, copy, visual);
     hero.append(inner);
@@ -92,6 +176,9 @@ export async function initializeServices(appContext) {
     visual.append(createElement('div', { className: 'dimension-ring ring-one' }));
     visual.append(createElement('div', { className: 'dimension-ring ring-two' }));
     visual.append(createElement('div', { className: 'dimension-core', text: 'DD' }));
+    visual.append(createElement('span', { className: 'dimension-label dimension-label-design', text: 'DESIGN' }));
+    visual.append(createElement('span', { className: 'dimension-label dimension-label-build', text: 'BUILD' }));
+    visual.append(createElement('span', { className: 'dimension-label dimension-label-support', text: 'SUPPORT' }));
     inner.append(copy, visual);
     reveal(inner);
     section.append(inner);
@@ -148,15 +235,7 @@ export async function initializeServices(appContext) {
       cta.append(createLink(service.cta?.label || 'Request a Custom Quote', service.cta?.url || '/contact/', 'button button-gradient'));
       copy.append(cta);
 
-      const visual = createElement('div', { className: `primary-service-visual service-visual-${index + 1}`, attributes: { 'aria-hidden': 'true' } });
-      if (service.image) {
-        visual.append(createElement('img', { attributes: { src: service.image, alt: '', loading: 'lazy' } }));
-      } else {
-        visual.append(createElement('div', { className: 'service-visual-window' }));
-        visual.append(createElement('div', { className: 'service-visual-panel panel-a' }));
-        visual.append(createElement('div', { className: 'service-visual-panel panel-b' }));
-        visual.append(createElement('div', { className: 'service-visual-mark', text: 'DD' }));
-      }
+      const visual = createServiceVisual(service, index);
 
       article.append(copy, visual);
       reveal(article);
