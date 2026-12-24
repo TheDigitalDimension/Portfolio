@@ -35,6 +35,7 @@ async function initialize() {
   if (missing.length) {
     renderErrorState(main, 'Some essential content could not be loaded.');
     missing.forEach((fileName) => reportError(new Error(`Missing required data: ${fileName}`), 'Initialization'));
+    hidePageLoader(loader);
     return;
   }
 

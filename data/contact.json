@@ -3,20 +3,20 @@
   "phone": "03092353005",
   "location": null,
   "businessAvailability": {
-    "visible": false,
-    "available": false,
+    "visible": true,
+    "available": true,
     "text": "",
     "color": null
   },
   "whatsapp": {
-    "visible": false,
+    "visible": true,
     "number": "03092353005",
     "defaultMessage": "Hello, I would like to discuss a project.",
     "tooltipText": "Let's Chat"
   },
   "submissionMethod": "whatsapp",
   "externalForm": {
-    "enabled": false,
+    "enabled": true,
     "endpoint": null
   },
   "businessInquiry": {

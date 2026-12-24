@@ -6,7 +6,7 @@
   "productionDomain": "",
   "robotsMode": "index",
   "logoPaths": {
-    "primary": null,
+    "primary": "assets/images/logo/icon.jpeg",
     "squareMonogram": null,
     "darkBackground": null,
     "lightBackground": null,

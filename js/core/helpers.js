@@ -49,17 +49,39 @@ export function isElementVisible(element) {
   return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
 }
 
+const topLevelRoutes = new Set([
+  'about',
+  'services',
+  'projects',
+  'creative-websites',
+  'pricing',
+  'contact',
+  'design-system'
+]);
+
+export function getApplicationBasePath() {
+  const segments = location.pathname.split('/').filter(Boolean);
+  if (segments[segments.length - 1]?.toLowerCase() === 'index.html') segments.pop();
+  const firstSegment = segments[0];
+  return firstSegment && !topLevelRoutes.has(firstSegment) ? `/${firstSegment}/` : '/';
+}
+
+export function resolveAssetUrl(pathname) {
+  if (!pathname) return '';
+  if (/^(?:https?:|data:|blob:)/i.test(pathname)) return pathname;
+
+  const target = pathname.replace(/^\/+/, '');
+  return new URL(`${getApplicationBasePath()}${target}`, location.origin).href;
+}
+
 export function resolveRouteUrl(pathname) {
   if (!pathname) return './';
   if (/^https?:|^mailto:|^tel:|^#/i.test(pathname)) return pathname;
 
   const [targetPath, queryString] = pathname.split('?');
-  const current = location.pathname.replace(/\/[^/]*\.html$/i, '/').replace(/\/+/g, '/');
-  const currentSegments = current === '/' ? [] : current.split('/').filter(Boolean);
   const target = targetPath === '/' ? '' : targetPath.replace(/^\/+|\/+$/g, '');
-
-  const prefix = currentSegments.map(() => '..').join('/') || '.';
-  const resolved = target ? `${prefix}/${target}/`.replace(/^\.\//, '') : `${prefix}/`.replace(/\.$/, './');
+  const basePath = getApplicationBasePath();
+  const resolved = target ? `${basePath}${target}/` : basePath;
   return queryString ? `${resolved}?${queryString}` : resolved;
 }
 

@@ -174,4 +174,4 @@ Run `npm run validate` after Node.js is available for source checks. Run `npm ru
 
 ## Static Hosting
 
-The project uses relative paths and MPA navigation. No backend or SPA route rewrites are required. Upload the contents of `dist/` to the chosen static host. Configure GitHub Pages or a subdirectory host to serve the generated nested `index.html` files.
+The project uses MPA navigation and requires no backend or SPA route rewrites. Source pages can be previewed with VS Code Live Preview from the workspace root or with `npm run dev`. Route links and assets honor the deployment base path, including GitHub Pages project sites such as `/Portfolio/`. Build the site and upload the contents of `dist/` to the host, making sure it serves the generated `data/` files and nested `index.html` files.

@@ -1,4 +1,5 @@
 import { loadMultipleJSON } from '../core/data-loader.js';
+import { getLogoUrl } from '../core/config.js';
 import { createElement, query } from '../core/dom.js';
 import { resolveRouteUrl, throttle } from '../core/helpers.js';
 
@@ -14,14 +15,9 @@ function isActiveUrl(itemUrl) {
 
 function createLogo(siteData) {
   const link = createElement('a', { className: 'brand-link', attributes: { href: resolveRouteUrl('/'), 'aria-label': 'The Digital Dimension home' } });
-  const primary = siteData.logoPaths?.primary;
-  if (primary) {
-    const image = createElement('img', { attributes: { src: primary, alt: 'The Digital Dimension' } });
-    link.append(image);
-  } else {
-    const text = createElement('span', { className: 'brand-text', text: siteData.brandName });
-    link.append(text);
-  }
+  const image = createElement('img', { attributes: { src: getLogoUrl(siteData.logoPaths?.primary), alt: '' } });
+  const text = createElement('span', { className: 'brand-text', text: siteData.brandName });
+  link.append(image, text);
   return link;
 }
 

@@ -1,3 +1,7 @@
+import { resolveAssetUrl } from './helpers.js';
+
+const logoAssetUrl = new URL('../../assets/images/logo/icon.jpeg', import.meta.url).href;
+
 export const config = Object.freeze({
   brandName: 'The Digital Dimension',
   defaultLanguage: 'en',
@@ -15,9 +19,10 @@ export const config = Object.freeze({
 
 export function getAssetUrl(path) {
   if (!path) return '';
-  try {
-    return new URL(path.replace(/^\//, ''), document.baseURI).href;
-  } catch {
-    return path;
-  }
+  return resolveAssetUrl(path);
+}
+
+export function getLogoUrl(path) {
+  if (!path || path === 'assets/images/logo/icon.jpeg') return logoAssetUrl;
+  return getAssetUrl(path);
 }

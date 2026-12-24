@@ -1,10 +1,12 @@
+import { getApplicationBasePath } from './helpers.js';
+
 const dataCache = new Map();
 
 function resolveDataUrl(fileName) {
   if (!/^([a-z0-9-]+\.json)$/i.test(fileName)) {
     throw new TypeError(`Invalid JSON file name: ${fileName}`);
   }
-  return new URL(`../../data/${fileName}`, import.meta.url).href;
+  return new URL(`${getApplicationBasePath()}data/${fileName}`, location.origin).href;
 }
 
 export async function loadJSON(fileName, options = {}) {
@@ -12,11 +14,7 @@ export async function loadJSON(fileName, options = {}) {
   if (!force && dataCache.has(fileName)) return dataCache.get(fileName);
 
   const url = resolveDataUrl(fileName);
-  const request = fetch(url, { headers: { Accept: 'application/json' } });
-  dataCache.set(fileName, request);
-
-  try {
-    const response = await request;
+  const request = fetch(url, { headers: { Accept: 'application/json' } }).then(async (response) => {
     if (!response.ok) throw new Error(`Failed to load ${fileName}: ${response.status} ${response.statusText}`);
 
     const contentType = response.headers.get('content-type') || '';
@@ -29,7 +27,12 @@ export async function loadJSON(fileName, options = {}) {
       }
     }
 
-    const data = await response.json();
+    return response.json();
+  });
+  dataCache.set(fileName, request);
+
+  try {
+    const data = await request;
     dataCache.set(fileName, data);
     return data;
   } catch (error) {

@@ -1,4 +1,5 @@
 import { loadMultipleJSON } from '../core/data-loader.js';
+import { getLogoUrl } from '../core/config.js';
 import { createElement, query } from '../core/dom.js';
 import { resolveRouteUrl } from '../core/helpers.js';
 import { createSocialLinks } from './social-links.js';
@@ -19,11 +20,10 @@ export async function initializeFooter(appContext) {
 
   const brand = createElement('div', { className: 'footer-brand' });
   const brandLink = createElement('a', { className: 'brand-link', attributes: { href: resolveRouteUrl('/') } });
-  if (siteData.logoPaths?.primary) {
-    brandLink.append(createElement('img', { attributes: { src: siteData.logoPaths.primary, alt: '' } }));
-  } else {
-    brandLink.append(createElement('span', { className: 'brand-text', text: siteData.brandName }));
-  }
+  brandLink.append(
+    createElement('img', { attributes: { src: getLogoUrl(siteData.logoPaths?.primary), alt: '' } }),
+    createElement('span', { className: 'brand-text', text: siteData.brandName })
+  );
   brand.append(brandLink);
   brand.append(createElement('p', { className: 'footer-tagline', text: siteData.tagline }));
   if (profile?.agencyDescription) brand.append(createElement('p', { text: profile.agencyDescription }));
@@ -61,6 +61,11 @@ export async function initializeFooter(appContext) {
   if (contact?.email) {
     const item = createElement('li');
     item.append(createElement('a', { attributes: { href: `mailto:${contact.email}` }, text: contact.email }));
+    contactList.append(item);
+  }
+  if (contact?.phone) {
+    const item = createElement('li');
+    item.append(createElement('a', { attributes: { href: `tel:${String(contact.phone).replace(/[^\d+]/g, '')}` }, text: contact.phone }));
     contactList.append(item);
   }
   if (contact?.whatsapp?.number) {

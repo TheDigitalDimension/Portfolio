@@ -100,7 +100,7 @@ button:not(:disabled):hover { transform: translateY(-2px); }
 .button:active,
 button:not(:disabled):active { transform: translateY(0); }
 .button-primary { background: var(--color-primary); color: var(--color-text-primary); box-shadow: var(--glow-primary-button); }
-.button-primary:hover { background: var(--color-primary-hover); }
+.button-primary:hover { background: var(--color-primary-hover); color: var(--color-background); }
 .button-primary:active { background: var(--color-primary-active); }
 .button-secondary { background: var(--color-secondary); color: var(--color-background); }
 .button-secondary:hover { background: var(--color-secondary-hover); }
